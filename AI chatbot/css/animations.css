@@ -1,0 +1,139 @@
+/* ==========================================================================
+   Astra AI - Keyframe Animations & Micro-Interactions
+   ========================================================================== */
+
+/* Spark Pulse Animation */
+@keyframes sparkPulse {
+  0% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.5)) drop-shadow(0 0 16px rgba(127, 0, 255, 0.3));
+  }
+  50% {
+    transform: scale(1.06);
+    filter: drop-shadow(0 0 16px rgba(0, 242, 254, 0.8)) drop-shadow(0 0 30px rgba(127, 0, 255, 0.6));
+  }
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 8px rgba(0, 242, 254, 0.5)) drop-shadow(0 0 16px rgba(127, 0, 255, 0.3));
+  }
+}
+
+.animate-pulse-glow {
+  animation: sparkPulse 3.5s ease-in-out infinite;
+}
+
+/* Orbit Rotate */
+@keyframes orbitRotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-orbit {
+  animation: orbitRotate 20s linear infinite;
+}
+
+/* Float Animation */
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: softFloat 4s ease-in-out infinite;
+}
+
+/* Message Fade In */
+@keyframes messageIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.message-appear {
+  animation: messageIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Streaming Blinking Cursor */
+@keyframes cursorBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.streaming-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  background: var(--cyan-400);
+  margin-left: 4px;
+  vertical-align: middle;
+  border-radius: 2px;
+  box-shadow: 0 0 8px var(--cyan-400);
+  animation: cursorBlink 0.8s ease-in-out infinite;
+}
+
+/* Shimmer Loading Bar */
+@keyframes shimmerWave {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.shimmer-loader {
+  background: linear-gradient(90deg, 
+    rgba(255, 255, 255, 0.03) 0%, 
+    rgba(0, 242, 254, 0.15) 50%, 
+    rgba(255, 255, 255, 0.03) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerWave 1.8s infinite;
+}
+
+/* Modal Pop In */
+@keyframes modalPop {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-animate-in {
+  animation: modalPop 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Badge Glow Pulse */
+@keyframes badgeGlow {
+  0%, 100% {
+    box-shadow: 0 0 6px rgba(0, 242, 254, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 14px rgba(0, 242, 254, 0.8), 0 0 20px rgba(127, 0, 255, 0.4);
+  }
+}
+
+.badge-pulse {
+  animation: badgeGlow 2.5s infinite;
+}
